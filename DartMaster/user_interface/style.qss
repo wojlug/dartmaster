@@ -1,0 +1,515 @@
+/* ================================================================================================
+    Strona tytułowa i ogólne ustawienia
+   ================================================================================================ */
+
+                QWidget {
+                    color: black;
+                }
+
+                QMainWindow {
+                    background-color: qlineargradient(x1:0, y1:0.25, x2:0.65, y2:0.01,
+                                                    stop:1 #F5F1E8, stop:0 rgb(163, 201, 167));
+                    font-family: 'Segoe UI', sans-serif;
+                }
+
+            /* === TYTUŁ - LABEL === */
+
+                QLabel#label_title {
+                    font-size: 100px;
+                    font-weight: bold;
+                }
+
+            /* === PRZYCISK 'GRAJ' === */
+
+                QPushButton#pushButton_graj {
+                    background-color: #F5F1E8;
+                    color: #2D2F31;
+                    border-radius: 12px;
+                    font-size: 25px;
+                    font-style: bold;
+                    padding: 10px 30px;
+                    border: 4px solid #E58C82;
+                }
+
+                QPushButton#pushButton_graj:hover {
+                    background-color: #E0DEDA;
+                    border: 4px solid #3e8e41;
+                }
+
+
+/* ================================================================================================
+    Strona gry
+   ================================================================================================ */
+
+
+/* ============================
+    Widżet tabeli z punktami (ScoreBoard)
+   ============================ */
+
+            /* === OGÓLNE USTAWIENIA TABELI === */
+
+                QTableWidget#ScoreBoard {
+                    border: 5px solid #2D2F31;
+                    border-radius: 10px;
+                    background-color: transparent;
+                    gridline-color: black;
+                }
+
+
+            /* === PUSTA KOMÓRKA (lewy‑górny róg) === */
+
+                QTableWidget#ScoreBoard QTableCornerButton::section {
+                    background-color: #7B9B7E;
+                    border: none;
+                    border-top-left-radius: 5px;
+                    border-right: 1px solid #2D2F31;
+                    border-bottom: 1px solid #2D2F31;
+                }
+
+            /* === NAGŁÓWKI POZIOME === */
+
+                QTableWidget#ScoreBoard QHeaderView::section:horizontal {
+                    background-color:    #7B9B7E;
+                    padding:               4px 8px;
+                    border-right:          1px solid #2D2F31;
+                    border-bottom:         1px solid #2D2F31;
+                    font-size:             12px;
+                    font-weight:           700;
+                    color:                 white;
+                    height:                60px;
+                }
+
+                QTableWidget#ScoreBoard QHeaderView::section:horizontal:last {
+                    background-color:       #7B9B7E;          
+                    border-bottom:          1px solid #2D2F31;
+                    padding:                4px 8px;    
+                }
+
+            /* === NAGŁÓWKI PIONOWE === */
+
+                QTableWidget#ScoreBoard QHeaderView::section:vertical {
+                    background-color:      #7B9B7E;
+                    padding:                 4px 8px;
+                    border:                  none;
+                    border-right:            1px solid #2D2F31;
+                    border-bottom:           1px solid #2D2F31;
+                    font-size:               12px;
+                    font-weight:             700;
+                    color:                   white;
+                    width:                   90px;
+                }
+
+            /* === KOMÓRKI DANYCH === */
+                
+                QTableWidget#ScoreBoard::item {
+                    padding: 6px 8px;
+                    border: none;
+                    background-color: white;
+                }
+
+                QTableWidget#ScoreBoard::item:hover {
+                    background-color:rgb(195, 224, 198);
+                }           
+
+
+
+/* ============================
+    Widżet tabeli ze strategią (StrategyTable)
+   ============================ */
+
+            /* === OGÓLNE USTAWIENIA TABELI === */
+
+                QTableWidget#StrategyTable {
+                    border: 5px solid #2D2F31;
+                    border-radius: 10px;
+                    background-color: transparent;
+                    gridline-color: black;
+                }
+
+
+            /* === NAGŁÓWKI POZIOME === */
+
+                QTableWidget#StrategyTable QHeaderView::section:horizontal {
+                    background-color:    #7B9B7E;
+                    padding:               4px 8px;
+                    border-right:          1px solid #2D2F31;
+                    border-bottom:         1px solid #2D2F31;
+                    color: #FFFFFF;                 
+                    font-family: "Helvetica Neue", Arial, sans-serif;
+                    font-size: 12px;
+                    font-weight: 700;
+                    height:                40px;
+                }
+
+        
+            /* === KOMÓRKI DANYCH === */
+                
+                QTableWidget#StrategyTable::item {
+                    padding: 6px 8px;
+                    border: none;
+                    color: black;                 
+                }
+
+
+
+/* ============================
+    Widżet tabeli z rzutami (ThrowTable), jej scrollbar
+   ============================ */
+
+            /* === OGÓLNE USTAWIENIA TABELI === */
+
+                QTableWidget#ThrowTable {
+                    border: 5px solid #2D2F31;
+                    border-radius: 10px;
+                    background-color: white;
+                    gridline-color: black;
+                }
+
+
+
+            /* === NAGŁÓWKI POZIOME === */
+
+                QTableWidget#ThrowTable QHeaderView::section:horizontal {
+                    background-color: #7B9B7E;
+                    padding:               4px 8px;
+                    border-right:          1px solid #2D2F31;
+                    border-bottom:         1px solid #2D2F31;
+                    color: #FFFFFF;                 
+                    font-family: "Helvetica Neue", Arial, sans-serif;
+                    font-size: 12px;
+                    font-weight: 700;
+                    height:                40px;
+                }
+
+        
+            /* === KOMÓRKI DANYCH === */
+                
+                QTableWidget#ThrowTable::item {
+                    padding: 6px 8px;
+                    border: none;
+                    color: black;               
+                }
+
+
+            /* === SCROLLBAR === */
+
+                QScrollBar:vertical {
+                    width: 8px;
+                    margin: 0;
+                    background: transparent;
+                }
+
+                QScrollBar::sub-page:vertical, QScrollBar::add-page:vertical {
+                    background: #2D2F31;
+                }
+
+                QScrollBar::handle:vertical {
+                    background: rgb(109, 108, 108);
+                    min-height: 20px;
+                    border-radius: 2px;
+                    border: 1px solid rgb(112, 111, 111);
+                }
+
+                QScrollBar::handle:vertical:hover {
+                    background: rgb(134, 133, 133);
+                    border: 1px solid rgb(112, 111, 111);
+                }
+
+                QScrollBar::sub-line:vertical,
+                QScrollBar::add-line:vertical {
+                    height: 0;
+                }
+
+                QScrollBar::sub-page:vertical,
+                QScrollBar::add-page:vertical {
+                    margin: 0;
+                }
+
+
+
+/* ============================
+    Widżet z informacją o grze (GameInfoWidget)
+   ============================ */
+
+                QWidget#GameInfoWidget {
+                    background-color: #7B9B7E; 
+                    border: 5px solid #2D2F31;
+                    border-radius: 10px;
+                    padding: 0;
+                    margin: 0;
+                }
+
+                QWidget#GameInfoWidget QLabel {
+                    color: #FFFFFF;                 
+                    font-family: "Helvetica Neue", Arial, sans-serif;
+                    font-size: 15px;
+                    font-weight: 600;
+                }
+
+
+
+/* ============================
+    Okienko 'potwierdź akcję <<Nowa gra>>' (NewGameMessageBox)
+   ============================ */
+
+                QFrame#panel {
+                    background-color: rgba(253, 253, 253, 1);
+                    border: 4px solid #C46765;
+                    border-radius: 18px;
+                }
+
+                QFrame#panel QLabel {
+                    color: #333;
+                    font-family: "Segoe UI", sans-serif;
+                    font-size: 14pt;
+                }
+
+                QLabel#informativeText {
+                    color: #555;
+                    font-size: 10pt;
+                    font-style: italic;
+                }
+
+                QFrame#panel QPushButton {
+                    background-color: #7B9B7E;
+                    color: #fff;
+                    border: none;
+                    border-radius: 8px;
+                    padding: 8px 16px;
+                    min-width: 100px;
+                    font-size: 11pt;
+                }
+
+                QFrame#panel QPushButton:hover {
+                    background-color: #7B9B7E;
+                }
+
+                QFrame#panel QPushButton:pressed {
+                    background-color: rgb(111, 145, 114);
+                }
+
+
+
+/* ============================
+    Przyciski na stronie z grą (NewGameButton, BackButton, SaveButton, LoadButton, StrategyButton)
+   ============================ */
+
+                QPushButton#NewGameButton {
+                    background-color: #5A8F86;
+                    font-weight: 600;
+                    font-size: 12px;
+                    padding: 8px 20px;
+                    border: 2px solid #2D2F31;
+                    border-radius: 12px;
+                    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #6AA99E, stop:1 #5A8F86);
+                    color: #FFFFFF;
+
+                }
+                QPushButton#NewGameButton:hover {
+                    background-color: #49796F;
+                    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #7BBCAF, stop:1 #6AA99E);
+                }
+
+                QPushButton#SaveButton,
+                QPushButton#LoadButton {
+                    background-color: #E0DEDA;
+                    font-size: 12px;
+                    font-weight: 600;
+                    padding: 8px 20px;
+                    border: 2px solid #2D2F31;
+                    border-radius: 12px;  
+                }
+
+                QPushButton#SaveButton:hover,
+                QPushButton#LoadButton:hover {
+                    background-color: #D6D3CF;
+                }
+
+                QPushButton#BackButton {
+                    background-color: #E0DEDA;  
+                    font-size: 15px;                
+                    font-weight: 600;
+                    padding: 4px 10px;
+                    border: 3px solid #C46765;
+                    border-radius: 12px;
+                }
+
+                QPushButton#BackButton:hover {
+                    background-color: #FDEBEA;
+                }
+
+
+                QPushButton#StrategyButton {
+                    background-color: #E0DEDA;   
+                    font-size: 15px;                
+                    font-weight: 600;
+                    padding: 3px 6px;
+                    border: 3px solid #5A8F86;
+                    border-radius: 12px;
+                }
+
+                QPushButton#StrategyButton:hover {
+                    background-color:rgb(133, 168, 162);
+                }
+
+
+                QPushButton#StatisticsButton {
+                    background-color: #E0DEDA;   
+                    font-size: 15px;                
+                    font-weight: 600;
+                    padding: 3px 6px;
+                    border: 3px solid #5A8F86;
+                    border-radius: 12px;
+                }
+
+                QPushButton#StatisticsButton:hover {
+                    background-color:rgb(133, 168, 162);
+                }
+
+
+
+/* ============================
+    Wszystkie Checkboxy w aplikacji
+   ============================ */
+
+                QCheckBox {
+                    spacing: 8px;              
+                    font-size: 14px;           
+                    color: #333333;            
+                    
+                    background: #F7F7F7;       
+                    border: 1px solid #DDDDDD; 
+                    border-radius: 12px;       
+                    padding: 4px 10px;         
+                }
+
+                QCheckBox:hover {
+                    background: #EEEEEE;       
+                }
+
+                QCheckBox:pressed {
+                    background: #E0E0E0;       
+                }
+
+                QCheckBox::indicator {
+                    width: 16px;
+                    height: 16px;
+                    border: 1px solid #555555;
+                    border-radius: 2px;
+                    background: transparent;
+                }
+
+                QCheckBox::indicator:hover {
+                    border-color: #000000;
+                }
+
+                QCheckBox::indicator:pressed {
+                    background: #EEEEEE;
+                }
+
+                QCheckBox::indicator:checked {
+                    background: #007ACC;
+                    border-color: #007ACC;
+                }
+
+                QCheckBox:focus {
+                    outline: none;
+                }
+
+
+
+/* ================================================================================================
+    Strona ze statystykami
+   ================================================================================================ */
+
+
+/* ============================
+    Okno ze skatystykami
+============================ */
+
+                QDialog {
+                    background: #7B9B7E;
+                    border: 1px solid rgb(0, 0, 0);
+                    padding: 12px;
+                }
+
+                QGroupBox {
+                    background: white;
+                    border: 1px solid #CCCCCC;
+                    border-radius: 16px;
+                    margin-top: 16px;
+                    padding: 10px;
+                }
+
+
+/* ============================
+    Tabela ze statystykami (StatisticsTable)
+============================ */
+
+
+               /* === OGÓLNE USTAWIENIA TABELI === */
+
+                QTableWidget#StatisticsTable {
+                    border: 5px solid #2D2F31;
+                    border-radius: 10px;
+                    background-color: transparent;
+                    gridline-color: black;
+                }
+
+
+                /* === PUSTA KOMÓRKA (lewy‑górny róg) === */
+
+                    QTableWidget#StatisticsTable QTableCornerButton::section {
+                        background-color: #7B9B7E;
+                        border: none;
+                        border-top-left-radius: 5px;
+                        border-right: 1px solid #2D2F31;
+                        border-bottom: 1px solid #2D2F31;
+                    }
+
+                /* === NAGŁÓWKI POZIOME === */
+
+                    QTableWidget#StatisticsTable QHeaderView::section:horizontal {
+                        background-color:    #7B9B7E;
+                        padding:               4px 8px;
+                        border-right:          1px solid #2D2F31;
+                        border-bottom:         1px solid #2D2F31;
+                        font-size:             12px;
+                        font-weight:           700;
+                        color:                 white;
+                        height:                60px;
+                    }
+
+                    QTableWidget#StatisticsTable QHeaderView::section:horizontal:last {
+                        background-color:       #7B9B7E;          
+                        border-bottom:          1px solid #2D2F31;
+                        padding:                4px 8px;    
+                    }
+
+                /* === NAGŁÓWKI PIONOWE === */
+
+                    QTableWidget#StatisticsTable QHeaderView::section:vertical {
+                        background-color:      #7B9B7E;
+                        padding:                 4px 8px;
+                        border:                  none;
+                        border-right:            1px solid #2D2F31;
+                        border-bottom:           1px solid #2D2F31;
+                        font-size:               12px;
+                        font-weight:             700;
+                        color:                   white;
+                        width:                   200px;
+                    }
+
+                /* === KOMÓRKI DANYCH === */
+                    
+                    QTableWidget#StatisticsTable::item {
+                        padding: 6px 8px;
+                        border: none;
+                        background-color: white;
+                    }
+
+                    QTableWidget#StatisticsTable::item:hover {
+                        background-color:rgb(195, 224, 198);
+                    } 
