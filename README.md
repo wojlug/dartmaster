@@ -2,11 +2,7 @@
 
 ### 
 
-### Desktop darts application (Python, PyQt6): interactive dartboard, game logic for 1-2 players
-
-### (bust and double-out rules), real-time optimal checkout suggestions (up to 3 throws),
-
-### statistics and a game progression plot. Team project (5 people).
+### Desktop darts application (Python, PyQt6): interactive dartboard, game logic for 1-2 players (bust and double-out rules), real-time optimal checkout suggestions (up to 3 throws), statistics and a game progression plot. Team project (5 people).
 
 ### 
 
@@ -14,15 +10,17 @@
 
 ### 
 
+### ```
+
 ### pip install PyQt6 matplotlib
 
 ### python DartMaster/DartMaster.py
 
+### ```
+
 ### 
 
 ### \---
-
-### 
 
 ### DartMaster, 2025
 
